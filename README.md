@@ -12,37 +12,9 @@ I took my earlier static HTML/CSS page for a 72-hour Scottish castle weekend and
 - **Saved trips:** save, reopen, duplicate and delete trips in the browser's localStorage, with a warning before unsaved changes are discarded
 - **Responsive and accessible:** phone layout, labeled inputs, error messages linked to their fields, keyboard-friendly tabs and dialog
 
-Sample costs are demonstration data, not real travel quotes.
-
----
-
-## Run it on your computer
-
-You need Node.js 18 or newer.
-
-```bash
-npm install
-npm run dev        # opens http://localhost:5173
-```
-
-## Live link: GitHub + StackBlitz
-
-The code lives on GitHub, and StackBlitz runs it straight from there.
-
-1. Upload this folder (everything except `node_modules`) to a public GitHub repo.
-2. Open `https://stackblitz.com/github/YOUR-USERNAME/YOUR-REPO`. StackBlitz installs the packages and runs `npm run dev` (set in `package.json` under `"stackblitz"`).
-3. That URL is the link for `link.txt`. Adding `?view=preview` should open it with the app showing instead of the code.
-
-Test the link in a fresh browser window: load the sample trip, save it, reload, and press "Check weather".
-
-The `dist/` folder is a ready-made production build. StackBlitz doesn't use it, but any static host (Netlify, Firebase Hosting, Vercel) can serve it directly.
-
----
 
 ## Code map (to help you explain your code)
 
-| File | What it does |
-|---|---|
 | `src/App.jsx` | Holds the app together: the trip reducer, the saved-trips list, Save, the unsaved-changes guard, the Ctrl/Cmd+S shortcut and the warning before you close the tab |
 | `src/state/tripReducer.js` | The reducer. Every edit is an action (`ADD_EXPENSE`, `UPDATE_ACTIVITY` and so on). `getBudget()` calculates the totals from the expenses; they are never stored |
 | `src/state/constants.js` | The days, activity categories and expense categories |
@@ -60,8 +32,3 @@ The `dist/` folder is a ready-made production build. StackBlitz doesn't use it, 
 | `src/components/TripLibrary.jsx` | The "My trips" dialog (native `<dialog>`): open, duplicate, delete with confirmation |
 | `src/components/Field.jsx` | A labeled input with a hint and an error linked by `aria-describedby` |
 | `src/styles.css` | All styling, including the phone layout (the expense table becomes cards under 640px) |
-
-## Submission ZIP checklist
-
-- `link.txt`: your deployed URL
-- The presentation (export the deck as PowerPoint or PDF) plus a video of you demonstrating the app
